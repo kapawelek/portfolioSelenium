@@ -1,0 +1,1 @@
+Projekt związany z testami selenium+java uruchamianymi na demonstarcyjnej aplikacji petclinic, która shostowana jest na: https://kpaportfolio.netlify.app/
