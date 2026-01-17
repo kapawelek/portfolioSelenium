@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.util.Objects;
+
 public class PortfolioBar {
 
     private final WebDriver driver;
@@ -30,7 +32,7 @@ public class PortfolioBar {
     }
 
     public void openApplicationTab() {
-        if (!driver.getCurrentUrl().contains("/app")) {
+        if (!Objects.requireNonNull(driver.getCurrentUrl()).contains("/app")) {
             clickTopTab("/app", "/app");
         }
     }

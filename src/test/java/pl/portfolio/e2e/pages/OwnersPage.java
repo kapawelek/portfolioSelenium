@@ -1,51 +1,131 @@
 package pl.portfolio.e2e.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Objects;
 
-public class OwnersPage {
+public class OwnersPage extends BasePage {
+    private final By addOwnerBtn = By.xpath("//button[normalize-space()='Add Owner']");
+    private final By searchInput = By.cssSelector("input[type='search'], input[name='lastName']");
+    private final By findOwnersBtn = By.xpath("//button[normalize-space()='Find Owner']");
+    private final By ownersTable = By.cssSelector("table.table-striped");
 
-    private final WebDriver driver;
-    private final WebDriverWait wait;
+    private final By firstNameInput = By.id("firstName");
+    private final By lastNameInput = By.id("lastName");
+    private final By addressInput = By.id("address");
+    private final By cityInput = By.id("city");
+    private final By telephoneInput = By.id("telephone");
+    private final By submitBtn = By.cssSelector("button[type='submit']");
 
-    private final By ownersTable      = By.id("ownersTable");
-    private final By lastNameInput    = By.id("lastName");
-    private final By findOwnerButton  = By.cssSelector("button[type='submit']");
-    private final By ownerLinks       = By.cssSelector("#ownersTable tbody tr td a");
-
-    public OwnersPage(WebDriver driver, WebDriverWait wait) {
-        this.driver = driver;
-        this.wait = wait;
+    public OwnersPage(WebDriver driver) {
+        super(driver);
     }
 
-    public boolean isLoaded() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(ownersTable)
-        ) != null;
-    }
-
-    public OwnersPage searchByLastName(String lastName) {
-        WebElement input = wait.until(
-                ExpectedConditions.elementToBeClickable(lastNameInput)
-        );
-        input.clear();
-        input.sendKeys(lastName);
-
-        driver.findElement(findOwnerButton).click();
-        return this;
-    }
-
-    public List<String> getOwnerNames() {
+    public void open() {
+        driver.get(baseUrl + "/owners");
         wait.until(ExpectedConditions.visibilityOfElementLocated(ownersTable));
-        return driver.findElements(ownerLinks)
-                .stream()
-                .map(WebElement::getText)
-                .collect(Collectors.toList());
+    }
+
+    public void clickAddOwner() {
+        wait.until(ExpectedConditions.elementToBeClickable(addOwnerBtn)).click();
+    }
+
+    public void fillOwnerForm(String firstName, String lastName, String address, String city, String telephone) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameInput)).clear();
+        driver.findElement(firstNameInput).sendKeys(firstName);
+
+        driver.findElement(lastNameInput).clear();
+        driver.findElement(lastNameInput).sendKeys(lastName);
+
+        driver.findElement(addressInput).clear();
+        driver.findElement(addressInput).sendKeys(address);
+
+        driver.findElement(cityInput).clear();
+        driver.findElement(cityInput).sendKeys(city);
+
+        driver.findElement(telephoneInput).clear();
+        driver.findElement(telephoneInput).sendKeys(telephone);
+    }
+
+    public void submitForm() {
+        wait.until(ExpectedConditions.elementToBeClickable(submitBtn)).click();
+    }
+
+    public boolean isOwnerPresent(String lastName) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ownersTable));
+        String xpath = String.format("//tr[td/a[contains(text(), '%s')]]", lastName);
+        return !driver.findElements(By.xpath(xpath)).isEmpty();
+    }
+
+    public void searchOwner(String query) {
+        if (!driver.findElements(searchInput).isEmpty()) {
+            WebElement search = driver.findElement(searchInput);
+            search.clear();
+            search.sendKeys(query);
+            wait.until(ExpectedConditions.elementToBeClickable(findOwnersBtn)).click();
+        }
+    }
+
+    public boolean isSubmitButtonEnabled() {
+        return driver.findElement(submitBtn).isEnabled();
+    }
+
+    public void enterFirstName(String text) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(firstNameInput));
+        el.clear();
+        el.sendKeys(text);
+        driver.findElement(By.tagName("h2")).click();
+    }
+
+    public void enterLastName(String text) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(lastNameInput));
+        el.clear();
+        el.sendKeys(text);
+        driver.findElement(By.tagName("h2")).click();
+    }
+
+    public void enterAddress(String text) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(addressInput));
+        el.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        el.sendKeys(text);
+        driver.findElement(By.tagName("h2")).click();
+    }
+
+    public void enterCity(String text) {
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(cityInput));
+        el.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.BACK_SPACE);
+        el.sendKeys(text);
+        driver.findElement(By.tagName("h2")).click();
+    }
+
+    public void enterTelephone(String text) {
+        WebElement el = driver.findElement(telephoneInput);
+        el.clear();
+        el.sendKeys(text);
+        driver.findElement(By.tagName("h2")).click();
+    }
+
+    public boolean isFirstNameInvalid() {
+        return Objects.requireNonNull(driver.findElement(firstNameInput).getAttribute("class")).contains("ng-invalid");
+    }
+
+    public boolean isLastNameInvalid() {
+        return Objects.requireNonNull(driver.findElement(lastNameInput).getAttribute("class")).contains("ng-invalid");
+    }
+
+    public boolean isAddressInvalid() {
+        return Objects.requireNonNull(driver.findElement(addressInput).getAttribute("class")).contains("ng-invalid");
+    }
+
+    public boolean isCityInvalid() {
+        return Objects.requireNonNull(driver.findElement(cityInput).getAttribute("class")).contains("ng-invalid");
+    }
+
+    public boolean isTelephoneInvalid() {
+        return Objects.requireNonNull(driver.findElement(telephoneInput).getAttribute("class")).contains("ng-invalid");
     }
 }

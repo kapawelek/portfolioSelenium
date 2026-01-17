@@ -1,0 +1,24 @@
+package pl.portfolio.e2e.utils;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+
+public class ApiResetClient {
+
+    public static void resetDatabase(String backendUrl) {
+        try {
+            URL url = new URL(backendUrl + "/petclinic/api/resetdb");
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(5000);
+            conn.setReadTimeout(5000);
+
+            int responseCode = conn.getResponseCode();
+            if (responseCode != 200) {
+                throw new IllegalStateException("DB reset failed, HTTP " + responseCode);
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Cannot reset database", e);
+        }
+    }
+}

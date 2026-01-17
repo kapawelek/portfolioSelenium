@@ -1,47 +1,46 @@
-package pl.portfolio.e2e.tests.app;
+package pl.portfolio.e2e.tests;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
+import io.qameta.allure.Description;
+import io.qameta.allure.Feature;
 import org.junit.jupiter.api.Test;
 import pl.portfolio.e2e.core.BaseTest;
-import pl.portfolio.e2e.pages.AppMainMenu;
+import pl.portfolio.e2e.pages.AppMainMenuBar;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Feature("Application navigation")
 class MainMenuNavigationTest extends BaseTest {
 
     @Test
-    @DisplayName("User can navigate through main app menu")
-    @Tag("smoke")
-    @Tag("ui_only")
+    @Description("User can navigate through main app menu")
     void shouldNavigateThroughMainMenu() {
-        AppMainMenu appMainMenu = new AppMainMenu(driver, wait);
+        AppMainMenuBar appMainMenuBar = new AppMainMenuBar(driver, wait);
 
-        appMainMenu.openHome();
+        appMainMenuBar.openHome();
         assertTrue(getCurrentPath().endsWith("/app"),
                 "Home URL should contain '/app'");
 
-        appMainMenu.openOwnersSearch();
+        appMainMenuBar.openOwnersSearch();
         assertTrue(getCurrentPath().endsWith("/owners"),
                 "Owners search URL should contain '/owners'");
 
-        appMainMenu.openOwnersAddNew();
+        appMainMenuBar.openOwnersAddNew();
         assertTrue(getCurrentPath().endsWith("/owners/add"),
                 "Owners add new URL should contain '/owners/add'");
 
-        appMainMenu.openVetsAll();
+        appMainMenuBar.openVetsAll();
         assertTrue(getCurrentPath().endsWith("/vets"),
                 "Vets list URL should contain '/vets'");
 
-        appMainMenu.openVetsAddNew();
+        appMainMenuBar.openVetsAddNew();
         assertTrue(getCurrentPath().endsWith("/vets/add"),
                 "Vets add new URL should contain '/vets/add'");
 
-        appMainMenu.openPetTypes();
+        appMainMenuBar.openPetTypes();
         assertTrue(getCurrentPath().endsWith("/pettypes"),
                 "Pet types URL should contain '/pettypes'");
 
-        appMainMenu.openSpecialties();
+        appMainMenuBar.openSpecialties();
         assertTrue(getCurrentPath().endsWith("/specialties"),
                 "Specialties URL should contain '/specialties'");
     }

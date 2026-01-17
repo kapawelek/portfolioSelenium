@@ -1,4 +1,4 @@
-package pl.portfolio.e2e.core;
+package pl.portfolio.e2e.core.extension;
 
 import io.qameta.allure.Allure;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
@@ -35,7 +35,7 @@ public class ScreenshotOnFailure implements AfterTestExecutionCallback {
         }
 
         WebDriver driver = driverSupplier.get();
-        if (driver == null || !(driver instanceof TakesScreenshot ts)) {
+        if (!(driver instanceof TakesScreenshot ts)) {
             return;
         }
 

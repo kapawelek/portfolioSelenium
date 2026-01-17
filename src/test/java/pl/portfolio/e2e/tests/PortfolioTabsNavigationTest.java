@@ -1,26 +1,18 @@
-package pl.portfolio.e2e.tests.portfolio;
+package pl.portfolio.e2e.tests;
 
-import io.qameta.allure.Epic;
+import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
-import io.qameta.allure.junit5.AllureJunit5;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import pl.portfolio.e2e.core.BaseTest;
 import pl.portfolio.e2e.pages.PortfolioBar;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@Epic("Portfolio navigation")
 @Feature("Top portfolio tabs")
-@ExtendWith(AllureJunit5.class)
 class PortfolioTabsNavigationTest extends BaseTest {
 
     @Test
-    @DisplayName("User can navigate between Portfolio tabs")
-    @Tag("smoke")
-    @Tag("ui_only")
+    @Description("User can navigate between Portfolio tabs")
     void shouldNavigateBetweenPortfolioTabs() {
         PortfolioBar portfolioBar = new PortfolioBar(driver, wait);
 
