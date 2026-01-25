@@ -14,6 +14,7 @@ import static org.monte.media.AudioFormatKeys.KeyFrameIntervalKey;
 import static org.monte.media.AudioFormatKeys.MIME_AVI;
 import static org.monte.media.AudioFormatKeys.MediaTypeKey;
 import static org.monte.media.VideoFormatKeys.*;
+import static pl.portfolio.e2e.core.BaseTest.log;
 
 public class VideoRecorder {
 
@@ -22,6 +23,7 @@ public class VideoRecorder {
 
     public void start() throws IOException, AWTException {
         File file = new File(targetFolder);
+        log.info("Started video recording: {}", file.getName());
         if (!file.exists()) {
             file.mkdirs();
         }
@@ -58,8 +60,8 @@ public class VideoRecorder {
                 if (newFile.exists()) {
                     newFile.delete();
                 }
-
                 lastFile.renameTo(newFile);
+                log.info("Stopped video recording: {}", newFile.getAbsolutePath());
                 return newFile;
             }
         }

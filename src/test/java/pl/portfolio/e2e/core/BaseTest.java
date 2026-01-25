@@ -10,6 +10,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import pl.portfolio.e2e.config.TestConfig;
 import pl.portfolio.e2e.core.extension.ScreenshotOnFailure;
 import pl.portfolio.e2e.core.extension.VideoExtension;
@@ -25,6 +27,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @ExtendWith(AllureJunit5.class)
 @ExtendWith(VideoExtension.class)
 public abstract class BaseTest {
+
+    public static final Logger log = LoggerFactory.getLogger(BaseTest.class);
 
     protected WebDriver driver;
     protected WebDriverWait wait;
@@ -44,20 +48,21 @@ public abstract class BaseTest {
 
                 if (screenshotsDir.exists()) {
                     FileUtils.cleanDirectory(screenshotsDir);
-                    System.out.println("Cleaned screenshots directory.");
+                    log.info("Cleaned screenshots directory.");
                 }
                 if (videosDir.exists()) {
                     FileUtils.cleanDirectory(videosDir);
-                    System.out.println("Cleaned videos directory.");
+                    log.info("Cleaned videos directory.");
                 }
             } catch (IOException e) {
-                System.err.println("Failed to clean artifacts directories: " + e.getMessage());
+                log.error("Failed to clean artifacts directories", e);
             }
         }
     }
 
     @BeforeEach
     void setUpDriver() {
+        log.info("Starting test setup...");
         driver = DriverFactory.createChrome();
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
@@ -68,6 +73,7 @@ public abstract class BaseTest {
     void tearDown() {
         if (driver != null) {
             driver.quit();
+            log.info("Driver closed.");
         }
     }
 

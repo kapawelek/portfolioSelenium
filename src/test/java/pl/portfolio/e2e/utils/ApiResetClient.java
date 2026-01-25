@@ -3,10 +3,13 @@ package pl.portfolio.e2e.utils;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
+import static pl.portfolio.e2e.core.BaseTest.log;
+
 public class ApiResetClient {
 
     public static void resetDatabase(String backendUrl) {
         try {
+            log.info("Resetting database via API...");
             URL url = new URL(backendUrl + "/petclinic/api/resetdb");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
@@ -17,6 +20,7 @@ public class ApiResetClient {
             if (responseCode != 200) {
                 throw new IllegalStateException("DB reset failed, HTTP " + responseCode);
             }
+            log.info("Database reset complete.");
         } catch (Exception e) {
             throw new IllegalStateException("Cannot reset database", e);
         }
