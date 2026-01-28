@@ -14,6 +14,7 @@ class MainMenuNavigationTest extends BaseTest {
     @Test
     @Description("User can navigate through main app menu")
     void shouldNavigateThroughMainMenu() {
+        driver.get(baseUrl + "/app");
         AppMainMenuBar appMainMenuBar = new AppMainMenuBar(driver, wait);
 
         appMainMenuBar.openHome();

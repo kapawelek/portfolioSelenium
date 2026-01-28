@@ -19,7 +19,7 @@ public class OwnersPage extends BasePage {
     private final By addressInput = By.id("address");
     private final By cityInput = By.id("city");
     private final By telephoneInput = By.id("telephone");
-    private final By submitBtn = By.cssSelector("button[type='submit']");
+    private final By submitBtn = By.xpath("//button[@type='submit' and normalize-space() = 'Add Owner']");
 
     public OwnersPage(WebDriver driver) {
         super(driver);
@@ -53,6 +53,7 @@ public class OwnersPage extends BasePage {
 
     public void submitForm() {
         wait.until(ExpectedConditions.elementToBeClickable(submitBtn)).click();
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(submitBtn));
     }
 
     public boolean isOwnerPresent(String lastName) {
