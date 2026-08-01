@@ -45,5 +45,10 @@ screenshots/
 
 # Allure
 .allure/
-allure-results/
-allure-report/
+
+### Node.js / Playwright ###
+node_modules/
+playwright-report/
+test-results/
+.env
+.DS_Store
